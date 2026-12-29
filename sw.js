@@ -1,7 +1,7 @@
-const CACHE='minddrop-v2.1';
+const CACHE='minddrop-v3.0';
 const ASSETS=['./','./index.html','./style.css','./app.js','./models.js','./model-worker.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./maskable-512.png'];
 const RUNTIME='minddrop-runtime-v2';
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(path=>new Request(path,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('minddrop-')&&k!==CACHE&&k!==RUNTIME).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url);

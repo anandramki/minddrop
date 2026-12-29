@@ -25,3 +25,6 @@ Syntax validation of app.js, models.js, model-worker.js, sw.js and the v1 rule/m
 
 ## Version 2.1
 `node digest.test.cjs` exercises a 20-drop day, prior dates, work/personal, open loops, ideas, grouping/deduplication, pending audio and AI batch coverage. Existing local logic tests remain passing. JavaScript syntax passed. Mobile UI and model-generated narrative still require verification.
+
+## V3 Action Centre
+`node actions.test.cjs` verifies coordinated extraction, ideas vs actions, negatives/completion statements, date parsing across year boundary, people, waiting status, legacy resolved records, completing/reopening without losing the summary, backup normalisation, preservation on reorganisation, filters, calendar export and duplicate flags. Existing logic and digest suites still pass. Android/iPhone browser, microphone, on-device AI model, service-worker update and calendar import require device verification. Date/person extraction is heuristic and editable; no background notification service.
