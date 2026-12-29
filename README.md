@@ -1,11 +1,11 @@
 # MindDrop
 
-A mobile-first, static, local-first Progressive Web App. No server, accounts, analytics, npm dependencies or owner-paid infrastructure. Everything under this directory is the deployable application.
+A mobile-first, static, local-first Progressive Web App. No server, accounts, analytics or owner-paid infrastructure. Optional on-device AI downloads its open model runtime and weights. Everything under this directory is the deployable application.
 
 ## Publish for free with GitHub Pages
 
 1. Create a new **public** GitHub repository (e.g. `minddrop`). Free GitHub Pages normally requires a public repository. The code will be public, not the thoughts.
-2. Upload the **contents** of this ZIP at the repository root, so `index.html`, `app.js`, `style.css`, `sw.js`, `manifest.webmanifest`, `` and `.nojekyll` are at the top level. Do not upload personal backups or API keys.
+2. Upload the **contents** of this ZIP at the repository root, so `index.html`, `app.js`, `style.css`, `sw.js`, `manifest.webmanifest`, the PNG app icons, `models.js`, `model-worker.js` and `.nojekyll` are at the top level. Do not upload personal backups or API keys.
 3. Commit to the `main` branch.
 4. Open repository Settings > Pages. Under Build and deployment, choose **Deploy from a branch**, select `main` and `/ (root)`, and Save.
 5. After GitHub deploys the site, open the link shown on the Pages settings screen. It is usually `https://YOUR-USERNAME.github.io/minddrop/`. Ensure HTTPS is enabled.
@@ -40,4 +40,11 @@ For updates, keep the same GitHub Pages URL, update the files, increment CACHE i
 
 ## Testing notes
 
-JavaScript syntax and static asset validation, plus automated local logic tests are supplied in the test report. The workspace's Chromium executable was incomplete; real-browser end-to-end and actual Android/iPhone microphone/install behavior require testing on a device after publication. The browser automation test is included under tests/ for reproduction with Python Playwright and Chromium.
+JavaScript syntax and static asset validation, plus automated local logic tests are supplied in the test report. The workspace's Chromium executable was incomplete; real-browser end-to-end and actual Android/iPhone microphone/install behavior require testing on a device after publication. The browser automation test is included in browser_smoke.py for reproduction with Python Playwright and Chromium.
+
+## Version 2: searchable audio
+- In Capture, tap **Set up transcription** or Settings → **Download speech model**. Use Wi-Fi. Keep the app open during download and processing. Whisper Tiny (multilingual ONNX) and Transformers.js 3.8.1 are downloaded from Hugging Face and jsDelivr. Allow roughly 100–200 MB for model and runtime; actual usage varies. Once loaded, automatic transcription operates on captured audio in a worker; no cloud inference is performed. Audio is retained before processing. Recordings without transcripts are clearly marked and can be processed together or individually. For live browser recognition instead, opt in via Settings (browser may use vendor network speech services).
+- Older recordings without transcripts are identified automatically; they use the existing IndexedDB database unchanged. A failed or interrupted job leaves the original recording intact. Open a recording or use **Transcribe saved audio** to retry. Background browser execution is not guaranteed; reopen MindDrop and it resumes unprocessed recordings while auto-transcription is enabled. Existing text and manually edited thoughts are guarded against stale processing results.
+- Optional **Download AI model** uses ONNX Community SmolLM2 360M Instruct q4 (386 MB weights plus runtime). The checkbox triggers model setup when browser AI is unavailable. AI responses may be inaccurate or invalid; rule-based organisation remains when refinement fails. Results are editable and original captures are preserved.
+- A model's prior setup does not guarantee browser cache retention. If files are evicted, the model may have to be downloaded again. Offline model inference is best-effort based on cached assets; ordinary capture/search works independently. Model download requests disclose normal network metadata to the distributors; audio/text are not sent to their inference APIs. The pinned CDN runtime is third-party executable code. No API secrets are provided or stored. Use workplace policy for confidential information.
+- Actual model loading, inference speed, accuracy and offline reload need device testing; mobile browsers can terminate workers under memory pressure. Use recordings under ten minutes. English and supported speech languages may vary in accuracy; try a short sample first.

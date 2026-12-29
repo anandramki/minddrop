@@ -18,3 +18,6 @@ playwright install chromium
 python browser_smoke.py
 ```
 It uses a simulated microphone and checks capture, filtering, resolving, insight, prompt generation, theme, backup & restore, offline and reload. Optionally set CHROMIUM_PATH to a working Chromium executable. Real-mobile testing remains important.
+
+## Version 2
+Syntax validation of app.js, models.js, model-worker.js, sw.js and the v1 rule/manifest tests passed. Existing IndexedDB schema is unchanged. The downloadable Whisper and SmolLM2 integration uses Transformers.js 3.8.1; model inference is not yet independently verified in the build workspace because the browser binary and unrestricted model-download network are unavailable. Smoke-test on the published site and actual phone, especially downloading the speech model, transcribing a saved recording, search for words in that transcription, and offline cache reuse. Model inference is experimental.
