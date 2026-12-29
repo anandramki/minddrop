@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f7f3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+<meta name="description" content="A private, local-first space for everything on your mind.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png"><link rel="stylesheet" href="./style.css">
+<title>MindDrop</title></head><body>
+<div class="shell">
+<aside class="sidebar"><a class="brand" href="#capture"><span class="logo">✳</span> MindDrop<span class="brand-dot">.</span></a><nav id="desktop-nav"></nav><div class="sidebar-footer"><span class="privacy-dot"></span> Stored on this device</div></aside>
+<main><header class="topbar"><a class="brand mobile-brand" href="#capture"><span class="logo">✳</span> MindDrop<span class="brand-dot">.</span></a><span id="page-label"></span><button id="settings-button" class="icon-button" aria-label="Settings">⚙</button></header>
+<div id="view" tabindex="-1"></div></main>
+<nav id="bottom-nav" aria-label="Main navigation"></nav>
+</div>
+<div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"><div id="dialog-content"></div></dialog>
+<script type="module" src="./app.js"></script></body></html>

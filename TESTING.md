@@ -1,0 +1,20 @@
+# Validation
+
+## Completed
+- `node --check app.js` and `node --check sw.js`: passed.
+- `node logic.test.cjs`: passed. Exercises actual application functions for thought splitting, category/type classification, local summary, keyword retrieval, related thoughts, JSON AI output validation, relative manifest paths and asset existence.
+- Icons decoded with Pillow and verified 192×192 and 512×512.
+- ZIP checked for integrity.
+
+## Not completed
+A Playwright browser run was attempted but the environment's Chromium launcher could not find the binary at /usr/lib/chromium/chromium. Therefore end-to-end browser, IndexedDB persistence, install/service worker, real microphones and speech recognition have not been verified during this build. The on-device LanguageModel API is experimental and was not live-tested.
+
+After deployment, test the WhatsApp link in Chrome on Android and Safari on iPhone; install, type a thought, close/reopen, record audio, verify playback, try live transcription if supported, switch offline, export and restore a backup, and verify deletion.
+
+A reproducible desktop browser smoke test is included at browser_smoke.py. Install Python Playwright and its Chromium browser on a machine with network access, then run:
+```sh
+pip install playwright
+playwright install chromium
+python browser_smoke.py
+```
+It uses a simulated microphone and checks capture, filtering, resolving, insight, prompt generation, theme, backup & restore, offline and reload. Optionally set CHROMIUM_PATH to a working Chromium executable. Real-mobile testing remains important.
