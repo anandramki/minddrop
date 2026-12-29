@@ -21,3 +21,7 @@ It uses a simulated microphone and checks capture, filtering, resolving, insight
 
 ## Version 2
 Syntax validation of app.js, models.js, model-worker.js, sw.js and the v1 rule/manifest tests passed. Existing IndexedDB schema is unchanged. The downloadable Whisper and SmolLM2 integration uses Transformers.js 3.8.1; model inference is not yet independently verified in the build workspace because the browser binary and unrestricted model-download network are unavailable. Smoke-test on the published site and actual phone, especially downloading the speech model, transcribing a saved recording, search for words in that transcription, and offline cache reuse. Model inference is experimental.
+
+
+## Version 2.1
+`node digest.test.cjs` exercises a 20-drop day, prior dates, work/personal, open loops, ideas, grouping/deduplication, pending audio and AI batch coverage. Existing local logic tests remain passing. JavaScript syntax passed. Mobile UI and model-generated narrative still require verification.

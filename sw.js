@@ -1,4 +1,4 @@
-const CACHE='minddrop-v2.0';
+const CACHE='minddrop-v2.1';
 const ASSETS=['./','./index.html','./style.css','./app.js','./models.js','./model-worker.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./maskable-512.png'];
 const RUNTIME='minddrop-runtime-v2';
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
@@ -12,3 +12,4 @@ self.addEventListener('fetch',e=>{
  if(u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope))return;
  e.respondWith(fetch(e.request).then(r=>{if(r.ok&&r.type==='basic'){const copy=r.clone();e.waitUntil(caches.open(CACHE).then(c=>c.put(e.request,copy)))}return r}).catch(async()=>{const cached=await caches.match(e.request);return cached||(e.request.mode==='navigate'?await caches.match('./index.html'):Response.error())}));
 });
+
