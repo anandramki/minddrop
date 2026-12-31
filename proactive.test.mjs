@@ -18,4 +18,9 @@ const peer=await crypto.subtle.importKey('raw',pub,{name:'ECDH',namedCurve:'P-25
 async function hkdf(key,salt,info,n){const k=await crypto.subtle.importKey('raw',key,'HKDF',false,['deriveBits']);return crypto.subtle.deriveBits({name:'HKDF',hash:'SHA-256',salt,info},k,n*8)}
 const ikm=await hkdf(shared,auth,Buffer.concat([enc.encode('WebPush: info\0'),ua,pub]),32),cek=await hkdf(ikm,salt,enc.encode('Content-Encoding: aes128gcm\0'),16),nonce=await hkdf(ikm,salt,enc.encode('Content-Encoding: nonce\0'),12),aes=await crypto.subtle.importKey('raw',cek,'AES-GCM',false,['decrypt']),plain=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:nonce},aes,payload.slice(86)));
 assert.equal(plain.at(-1),2);assert.deepEqual(JSON.parse(new TextDecoder().decode(plain.slice(0,-1))),{kind:'evening',privacy:true});
+const emailState=validState({...s,email:true,recipient:'test@example.org',schedules:{...s.schedules,emailDaily:'20:00',emailWeekly:'20:00'}});
+assert.deepEqual(dueKinds(emailState,new Date('2027-07-04T19:05:00Z')).kinds,['evening','emailDaily','emailWeekly']);
+assert.deepEqual(dueKinds(emailState,new Date('2027-07-05T19:05:00Z')).kinds,['evening','emailDaily']);
+assert.throws(()=>validState({...s,email:true,recipient:'a@example.org,b@example.org'}));assert.throws(()=>validState({...s,email:true}));
+console.log('PASS: email schedule and recipient validation.');
 console.log('PASS: timezone/DST scheduling, authorization matching, endpoint validation, and independent Web Push payload encryption/decryption.');

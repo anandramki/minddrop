@@ -60,3 +60,6 @@ The daily briefing shows due today, overdue, waiting and completed today. Exact 
 
 ### Version 4: Proactive MindDrop
 Optional configurable morning, evening, overdue, Sunday and Monday reminders; export recurring calendar alerts without a relay. Email a digest manually from Insights. For true Web Push and optional automatic evening email when the app is closed, each user can configure their own authenticated personal Cloudflare Worker/KV and Google Apps Script mail relay. No service or account is mandatory; no central data store or owner-operated service is added. Email sends only the selected latest synced digest (not original audio), with an explicit opt-in. Setup, revocation and privacy details: [AUTOMATION.md](AUTOMATION.md). Automatic delivery is not active until the user configures and tests the relay.
+
+## V4.1: Email preferences
+Enter a recipient in Settings → Reminders & email; choose daily, Sunday weekly or both, individual times, and all/work/personal/outstanding actions. Preferences save locally, and email drafts use the address. Automated sending still requires a personal relay and updated Google Apps Script as described in AUTOMATION.md. The sender accepts delivery only to its configured authorised recipient; test delivery before relying on it. No recipient is hardcoded into the app.

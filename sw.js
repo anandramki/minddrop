@@ -1,4 +1,4 @@
-const CACHE='minddrop-v4.0';
+const CACHE='minddrop-v4.1';
 const ASSETS=['./','./index.html','./style.css','./app.js','./proactive.js','./models.js','./model-worker.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./maskable-512.png'];
 const RUNTIME='minddrop-runtime-v2';
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(path=>new Request(path,{cache:"reload"})))).then(()=>self.skipWaiting())));
