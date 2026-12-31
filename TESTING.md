@@ -28,3 +28,6 @@ Syntax validation of app.js, models.js, model-worker.js, sw.js and the v1 rule/m
 
 ## V3 Action Centre
 `node actions.test.cjs` verifies coordinated extraction, ideas vs actions, negatives/completion statements, date parsing across year boundary, people, waiting status, legacy resolved records, completing/reopening without losing the summary, backup normalisation, preservation on reorganisation, filters, calendar export and duplicate flags. Existing logic and digest suites still pass. Android/iPhone browser, microphone, on-device AI model, service-worker update and calendar import require device verification. Date/person extraction is heuristic and editable; no background notification service.
+
+## V4
+Syntax checks for app, proactive UI, worker and service worker; existing three logic suites; proactive.test.mjs checks timezone/DST, scheduling days, token matching, push endpoint restrictions and independently decrypts aes128gcm Web Push payload. Live Cloudflare cron, VAPID delivery, browser permission, iOS/Android notification, calendar import and Google MailApp delivery have not been tested with deployed user-owned relay credentials. No automatic mail was sent during development.

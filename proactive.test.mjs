@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {dueKinds,localClock,validState,encrypted,subOK,eq} from './relay-worker.js';
+const s={tz:'Europe/London',schedules:{morning:'08:00',evening:'20:00',overdue:'12:00',weekly:'18:00',monday:'08:00'}};
+assert.deepEqual(dueKinds(s,new Date('2027-01-04T08:05:00Z')).kinds,['morning','monday']);
+assert.deepEqual(dueKinds(s,new Date('2027-07-04T17:05:00Z')).kinds,['weekly']);
+assert.deepEqual(dueKinds(s,new Date('2027-07-04T19:05:00Z')).kinds,['evening']);
+assert.equal(localClock(new Date('2027-07-04T23:30:00Z'),s.tz).day,'2027-07-05');
+assert.deepEqual(dueKinds(s,new Date('2027-01-04T08:30:00Z')).kinds,[]);
+assert.equal(validState({...s,push:false,email:false}).subscription,null);
+assert.throws(()=>validState({...s,tz:'invalid'}));
+assert.equal(await eq('hello','hello'),true);assert.equal(await eq('hello','wrong'),false);
+const pair=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']),ua=new Uint8Array(await crypto.subtle.exportKey('raw',pair.publicKey)),auth=crypto.getRandomValues(new Uint8Array(16)),b64=b=>Buffer.from(b).toString('base64url');
+const sub={endpoint:'https://fcm.googleapis.com/fcm/send/test',keys:{p256dh:b64(ua),auth:b64(auth)}};
+assert.equal(subOK(sub),true);assert.equal(subOK({...sub,endpoint:'https://fcm.googleapis.com.evil.com/'}),false);
+const payload=await encrypted(sub,{kind:'evening',privacy:true}),salt=payload.slice(0,16),pub=payload.slice(21,86);
+assert.equal(payload[20],65);assert.equal(new DataView(payload.buffer).getUint32(16),4096);
+const peer=await crypto.subtle.importKey('raw',pub,{name:'ECDH',namedCurve:'P-256'},false,[]),shared=await crypto.subtle.deriveBits({name:'ECDH',public:peer},pair.privateKey,256),enc=new TextEncoder();
+async function hkdf(key,salt,info,n){const k=await crypto.subtle.importKey('raw',key,'HKDF',false,['deriveBits']);return crypto.subtle.deriveBits({name:'HKDF',hash:'SHA-256',salt,info},k,n*8)}
+const ikm=await hkdf(shared,auth,Buffer.concat([enc.encode('WebPush: info\0'),ua,pub]),32),cek=await hkdf(ikm,salt,enc.encode('Content-Encoding: aes128gcm\0'),16),nonce=await hkdf(ikm,salt,enc.encode('Content-Encoding: nonce\0'),12),aes=await crypto.subtle.importKey('raw',cek,'AES-GCM',false,['decrypt']),plain=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:nonce},aes,payload.slice(86)));
+assert.equal(plain.at(-1),2);assert.deepEqual(JSON.parse(new TextDecoder().decode(plain.slice(0,-1))),{kind:'evening',privacy:true});
+console.log('PASS: timezone/DST scheduling, authorization matching, endpoint validation, and independent Web Push payload encryption/decryption.');
